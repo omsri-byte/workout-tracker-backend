@@ -157,6 +157,24 @@ def update_workout(
     db.commit()
     return {"message": "Workout updated successfully"}
 
+@app.delete("/workouts/{workout_id}")
+def delete_workout(
+    workout_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    workout = db.query(models.Workout).filter(
+        models.Workout.id == workout_id,
+        models.Workout.user_id == current_user.id
+    ).first()
+
+    if not workout:
+        raise HTTPException(status_code=404, detail="Workout not found")
+
+    db.delete(workout)
+    db.commit()
+
+    return {"message": "Workout deleted successfully"}
 
 # ================== GOOGLE LOGIN ==================
 @app.post("/auth/google")
