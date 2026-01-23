@@ -10,10 +10,9 @@ from google.auth.transport import requests as google_requests
 from jose import JWTError, jwt
 from datetime import datetime, timedelta
 
-from backend.database import engine, get_db
-from backend import models, schemas
-from backend.models import User
-
+import models, schemas
+from models import User
+from database import engine, get_db
 
 # ================== APP ==================
 app = FastAPI(title="Workout Tracker API")
